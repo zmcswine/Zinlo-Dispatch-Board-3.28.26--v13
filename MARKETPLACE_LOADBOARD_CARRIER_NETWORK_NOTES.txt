@@ -1,0 +1,25 @@
+
+Marketplace + Load Board + Carrier Network Upgrade
+
+Added routes:
+- /marketplace
+- /load-board
+- /carrier-network
+
+Added files:
+- src/marketplaceData.js
+- src/pages/MarketplacePage.jsx
+- src/pages/LoadBoardPage.jsx
+- src/pages/CarrierNetworkPage.jsx
+
+Updated files:
+- src/App.jsx
+- src/components/Layout.jsx
+- src/styles.css
+
+What the upgrade includes:
+- Marketplace opportunity cards and lane filters
+- Load board page with AI-style opportunity prioritization and lane watchlist
+- Carrier network page with carrier score, safety signal, service area, and invitation actions
+
+This implementation is UI-first and API-ready. Live marketplace feeds, carrier invitations, and booking actions can be connected next to DAT, Truckstop, private broker APIs, or your own load-posting backend.

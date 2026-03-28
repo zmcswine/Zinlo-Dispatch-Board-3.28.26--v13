@@ -1,0 +1,19 @@
+Multi-tenant + analytics upgrade
+
+What was added:
+- Tenant provider with active company scoping
+- Admin company switcher in sidebar
+- Tenant-aware load filtering across dashboard, dispatch, finance, driver, and analytics pages
+- New /analytics route with status, monthly revenue, top drivers, and top brokers panels
+- Company-aware user profile creation in Admin panel
+
+Recommended Firestore structure:
+companies/{companyId}
+users/{userId} -> include companyId
+loads/{loadId} -> include companyId
+
+Next enterprise steps:
+1. Enforce companyId in Firestore security rules
+2. Add Stripe subscription records to each company document
+3. Add invitation flow for tenant admins
+4. Add saved analytics snapshots and export to CSV/PDF

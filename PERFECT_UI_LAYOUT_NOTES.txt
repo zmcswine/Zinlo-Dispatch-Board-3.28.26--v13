@@ -1,0 +1,1 @@
+Updated UI layout with larger, clearer logo treatment, premium sidebar/header cards, improved spacing, polished login screen, and responsive sizing for mobile/tablet/desktop.

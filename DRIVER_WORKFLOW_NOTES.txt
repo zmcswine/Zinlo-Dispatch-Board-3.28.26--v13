@@ -1,0 +1,59 @@
+Zinfinite Dispatch Board — Driver Workflow & Automated Broker Notifications
+
+What was added
+- Pickup workflow requires:
+  - load photo on trailer
+  - BOL photo
+  - full name of shipper contact who loaded the driver
+  - pickup notes
+- Delivery workflow requires:
+  - signed POD photo
+  - full receiver name
+  - delivery notes
+- Broker email and broker cell phone are stored on the load.
+- Driver workflow updates the load to In Transit after pickup proof and Delivered after POD proof.
+- Built-in automated broker notifications now use the Vercel serverless endpoint at /api/notify.
+
+How automatic notifications work
+1. Driver completes pickup or delivery step.
+2. App uploads proof files to Firebase Storage.
+3. App posts the notification payload to /api/notify.
+4. /api/notify sends:
+   - email through Resend
+   - SMS through Twilio
+5. Driver activity log stores the email and SMS send status.
+
+Required environment variables in Vercel
+Frontend / Firebase
+- VITE_FIREBASE_API_KEY
+- VITE_FIREBASE_AUTH_DOMAIN
+- VITE_FIREBASE_PROJECT_ID
+- VITE_FIREBASE_STORAGE_BUCKET
+- VITE_FIREBASE_MESSAGING_SENDER_ID
+- VITE_FIREBASE_APP_ID
+- VITE_GOOGLE_MAPS_API_KEY
+
+Server-side notification variables
+- RESEND_API_KEY
+- BROKER_NOTIFICATION_FROM_EMAIL
+- TWILIO_ACCOUNT_SID
+- TWILIO_AUTH_TOKEN
+- TWILIO_FROM_NUMBER
+
+Optional override
+- VITE_NOTIFICATION_WEBHOOK_URL
+  If provided, the frontend will post notification jobs to that URL instead of the built-in /api/notify route.
+
+Recommended sender example
+- BROKER_NOTIFICATION_FROM_EMAIL=dispatch@yourcompany.com
+
+Twilio note
+- Use a Twilio number that is SMS-enabled.
+- Enter broker cell phone numbers in a standard format whenever possible.
+
+Resend note
+- Verify your sending domain in Resend before production use.
+
+Vercel deployment note
+- This project now contains an /api/notify serverless function.
+- Keep the frontend rewrite rule from swallowing API traffic.

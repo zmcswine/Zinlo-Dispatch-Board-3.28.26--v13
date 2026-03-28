@@ -1,0 +1,29 @@
+HELP SYSTEM UPGRADE
+
+What was added:
+- Floating Help Center button on every authenticated page
+- Right-side help drawer with page-specific guidance
+- Role-based training checklist for admin, dispatcher, and driver
+- Guided walkthrough overlay with auto-navigation between pages
+- Highlight targeting for key dashboard, dispatch, driver, analytics, and admin sections
+- Sidebar buttons for Open Help Center and Restart Training
+
+Main files added:
+- src/help/HelpContext.jsx
+- src/help/helpContent.js
+- src/components/HelpSystem.jsx
+
+Main files updated:
+- src/App.jsx
+- src/components/Layout.jsx
+- src/pages/DashboardPage.jsx
+- src/pages/DispatchPage.jsx
+- src/pages/DriverPage.jsx
+- src/pages/AnalyticsPage.jsx
+- src/pages/AdminPage.jsx
+- src/styles.css
+
+Notes:
+- Walkthrough steps use route + selector targeting. If you later rename major sections, update selectors in src/help/helpContent.js.
+- Checklist progress is stored in browser localStorage by role.
+- Build validation was not fully completed in this environment because vite was not available during final local build testing.
